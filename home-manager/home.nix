@@ -16,7 +16,11 @@
     # ./nvim.nix
     ./i3.nix
     ./zsh.nix
+    ./kitty.nix
     ./programs.nix
+    ./git.nix
+    ./nixvim.nix
+    ./starship.nix
   ];
 
   nixpkgs = {

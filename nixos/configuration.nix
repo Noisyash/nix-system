@@ -10,19 +10,21 @@
       ./hardware-configuration.nix
       ./home.nix
       ./x11.nix
+      ./boot.nix
+      ./fonts.nix
+      ./plymouth.nix
     ];
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "starkeeper-RFMS"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
+  
+  programs.zsh.enable = true;
+  	users.defaultUserShell = pkgs.zsh;
+	environment.shells = with pkgs; [ zsh ];
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -44,12 +46,6 @@
     LC_TIME = "en_GB.UTF-8";
   };
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "gb";
-    variant = "colemak";
-  };
-
   # Configure console keymap
   console.keyMap = "uk";
 
@@ -66,11 +62,15 @@
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
 	neovim
 	git
+	jdk21
+	jetbrains.idea-community
+	eclipses.eclipse-jee
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

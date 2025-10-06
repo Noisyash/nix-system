@@ -1,8 +1,8 @@
-{
+{ config, ... }:{
 	boot.loader.grub = {
 		enable = true;
 		device = "nodev";
-		efisupport = true;
+		efiSupport = true;
 	};
-	boot.loader.canTouchEfiVariables = true;
+	boot.loader.efi.canTouchEfiVariables = true;
 }

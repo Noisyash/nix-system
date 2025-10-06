@@ -2,7 +2,13 @@
 	home.packages = with pkgs; [
 		steam
 		libgcc
-		kitty
 		firefox
+		starship
+		networkmanagerapplet
+		polybar
+		neofetch
+		texlive.combined.scheme-full
+		conda
+		libreoffice-qt6-fresh
 	];
 }
