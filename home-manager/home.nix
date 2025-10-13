@@ -14,7 +14,7 @@
 
     # You can also split up your configuration and import pieces of it here:
     # ./nvim.nix
-    ./i3.nix
+    ./i3/i3.nix
     ./zsh.nix
     ./kitty.nix
     ./programs.nix
@@ -46,7 +46,6 @@
     };
   };
 
-  # TODO: Set your username
   home = {
     username = "v";
     homeDirectory = "/home/v";
