@@ -4,7 +4,6 @@
 	];
 	programs.nixvim = {
 		enable = true;
-		colorschemes.catppuccin.enable = true;
 		viAlias = true;
 		vimAlias = true;
 		luaLoader.enable = true;

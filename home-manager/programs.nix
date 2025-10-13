@@ -10,5 +10,11 @@
 		texlive.combined.scheme-full
 		conda
 		libreoffice-qt6-fresh
+		eza
+		gimp
+		inkscape
+		bluetuith
+		imagemagick
+		xfce.thunar
 	];
 }

@@ -2,8 +2,10 @@
 {
 	programs.kitty = {
 		enable = true;
-		font.name = "FiraCode Nerd Font Mono";
-		font.package = pkgs.nerd-fonts.fira-code;
+		font = lib.mkForce{
+			name = "FiraCode Nerd Font Mono";
+			package = pkgs.nerd-fonts.fira-code;
+		};
 		settings = lib.mkForce{
 			enable_audio_bell = false;
 			symbol_map = let

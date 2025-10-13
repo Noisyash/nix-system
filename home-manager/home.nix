@@ -21,6 +21,7 @@
     ./git.nix
     ./nixvim.nix
     ./starship.nix
+    ./polybar.nix
   ];
 
   nixpkgs = {
