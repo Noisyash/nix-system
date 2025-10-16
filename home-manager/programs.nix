@@ -16,5 +16,15 @@
 		bluetuith
 		imagemagick
 		xfce.thunar
+		lemonbar-xft
+		vifm-full
+		alsa-utils
+		conky
+		mpd
+		mpc
+		xorg.xprop
+		brightnessctl
+		xorg.xev
+		btop
 	];
 }

@@ -1,5 +1,8 @@
-{ pkgs, lib, ... }:
+{ pkgs, config, cfg, lib, ... }:
 {
+	imports = [
+	./keybinds.nix
+	];
 	services.picom = {
 		enable = true;
 	};
@@ -8,18 +11,68 @@
 		package = pkgs.i3-gaps;
 		config = {
 			modifier = "Mod4";
-			
 			fonts = lib.mkForce {
 				names = [ "FiraCode Nerd Font Mono" ];
 				style = "monospace";
 				size = 10.0;
 			};
-
+			defaultWorkspace = "1";
+			window = {
+				border = 2;
+				titlebar = false;
+			};
+			colors = let colors = config.lib.stylix.colors; in lib.mkForce {
+				background = "#${colors.base00}";
+				focused = {
+					border = "#${colors.base0D}";
+					background = "#${colors.base00}";
+					text = "#${colors.base05}";
+					indicator = "#${colors.base0C}";
+					childBorder = "#${colors.base0D}";
+				};
+				focusedInactive = {
+					border = "#${colors.base03}";
+					background = "#${colors.base00}";
+					text = "#${colors.base05}";
+					indicator = "#${colors.base02}";
+					childBorder = "#${colors.base03}";
+				};
+				unfocused = {
+					border = "#${colors.base03}";
+					background = "#${colors.base00}";
+					text = "#${colors.base05}";
+					indicator = "#${colors.base0B}";
+					childBorder = "#${colors.base03}";
+				};
+				urgent = {
+					border = "#${colors.base08}";
+					background = "#${colors.base00}";
+					text = "#${colors.base05}";
+					indicator = "#${colors.base0B}";
+					childBorder = "#${colors.base08}";
+				};
+				placeholder = {
+					border = "#${colors.base03}";
+					background = "#${colors.base00}";
+					text = "#${colors.base05}";
+					indicator = "#${colors.base0B}";
+					childBorder = "#${colors.base03}";
+				};
+			};
+			
 			terminal = "kitty";
-			#keybindings = let modifier = "Mod4";	
-			#in lib.mkDefault {
-			#	"${modifier}+q" = "kill";
-			#};
+			
+			modes = {
+				"resize"= {
+					Down = "resize grow height 10 px or 10 ppt";
+					Escape = "mode default";
+					Left = "resize shrink width 10 px or 10 ppt";
+					Return = "mode default";
+					Right = "resize grow width 10 px or 10 ppt";
+					Up = "resize shrink height 10px or 10 ppt";
+				};
+			};
+
 			bars = [{
 				fonts = {
 					names = [ "FiraCode Nerd Font Mono" ];
@@ -28,7 +81,8 @@
 				};
 				mode = "dock";
 				hiddenState = "hide";
-				statusCommand = "${pkgs.i3blocks}/bin/i3blocks";
+				#statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c /home/v/.config/i3blocks/bottom";
+				statusCommand = "${pkgs.i3status}/bin/i3status";
 				command = "${pkgs.i3}/bin/i3bar -t";
 				position = "bottom";
 				workspaceButtons = true;
@@ -68,7 +122,7 @@
 
 			gaps = {
 				inner = 5;
-				outer = 5;
+				outer = 2;
 			};
 		};
 	};

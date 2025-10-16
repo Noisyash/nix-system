@@ -19,7 +19,7 @@
     ./kitty.nix
     ./programs.nix
     ./git.nix
-    ./nixvim.nix
+    ./vim/nixvim.nix
     ./starship.nix
     ./polybar.nix
   ];
