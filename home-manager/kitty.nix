@@ -6,6 +6,7 @@
 			name = "FiraCode Nerd Font Mono";
 			package = pkgs.nerd-fonts.fira-code;
 		};
+		themeFile = "gruvbox-dark";
 		settings = lib.mkForce{
 			enable_audio_bell = false;
 			symbol_map = let

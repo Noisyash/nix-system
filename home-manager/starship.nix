@@ -241,7 +241,9 @@
 			detect_folders = [];
 		};
 
-		
+		fill = {
+			symbol = " ";
+		};
 
 		nix_shell = {
 			format = "[](fg:blue)[$symbol$state( ($name)) ]($style)";
@@ -254,7 +256,7 @@
 			
 		cmd_duration = {
 			min_time = 2000;
-			format = "[](fg:purple bg:prev_bg)[  $duration]($style)";
+			format = "[](fg:purple bg:prev_bg)[ $duration]($style)";
 			style = "fg:bold text_dark0 bg:purple";
 			show_milliseconds = false;
 			disabled = false;
@@ -267,7 +269,7 @@
 				threshold = 30;
 				style = "fg:bold text_dark0 bg:red";
 			}];
-			format = "[](fg:red bg:prev_bg)[$symbol$percentage]($style)";
+			format = "[](fg:red bg:prev_bg)[$percentage]($style)";
 			full_symbol = " ";
 			charging_symbol = " ";
 			discharging_symbol = " ";

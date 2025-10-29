@@ -1,5 +1,5 @@
 {
-	description = "V's NixOS configuration";
+	description = "Vesper's NixOS configuration";
 
 	inputs = {
     		# Nixpkgs

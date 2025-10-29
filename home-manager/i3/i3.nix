@@ -73,6 +73,10 @@
 				};
 			};
 
+			startup = [
+			{command = "nm-applet";}
+			];
+
 			bars = [{
 				fonts = {
 					names = [ "FiraCode Nerd Font Mono" ];

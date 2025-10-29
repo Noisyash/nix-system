@@ -26,5 +26,8 @@
 		brightnessctl
 		xorg.xev
 		btop
+		unzip
+		dunst
+		libnotify
 	];
 }
