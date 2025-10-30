@@ -14,6 +14,7 @@
 			ls = "eza --icons=always --color=always -a";
 			ll = "eza --icons=always --color=always -la";
 			config = "cd /home/v/Documents/nix-config";
+			vi = "nix run /home/v/Documents/nixvim";
 		};
 		history.size = 10000;
 		initContent = lib.mkOrder 1500 "eval \"$(starship init zsh)\"";

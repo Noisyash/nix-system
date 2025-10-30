@@ -29,5 +29,6 @@
 		unzip
 		dunst
 		libnotify
+		cargo
 	];
 }
