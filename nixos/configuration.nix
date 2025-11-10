@@ -14,6 +14,7 @@
 		./fonts.nix
 		./plymouth.nix
 		./stylix.nix
+		./mysql.nix
 	];
 
 	networking.hostName = "starkeeper-RFMS"; # Define your hostname.
@@ -73,6 +74,7 @@
 		jdk21
 		jetbrains.idea-community
 		eclipses.eclipse-jee
+		vimPlugins.vim-airline-themes
 	];
 	 environment.pathsToLink = [ "/libexec" ];
 #━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓

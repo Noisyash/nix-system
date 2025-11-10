@@ -27,8 +27,11 @@
 		xorg.xev
 		btop
 		unzip
+		zip
 		dunst
 		libnotify
 		cargo
+		maim
+		xclip
 	];
 }

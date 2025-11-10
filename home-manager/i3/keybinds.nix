@@ -52,9 +52,10 @@
 			"${modifier}+w" = "layout tabbed";
 			 "XF86MonBrightnessDown" = "exec --no-startup-id brightnessctl -q set 5%-";
 			"XF86MonBrightnessUp" = "exec --no-startup-id brightnessctl -q set 5%+";
-			"XF86AudioRaiseVolume" = "exec amixer -q sset Master\,0 1+ unmute";
-			"XF86AudioLowerVolume" = "exec amixer -q sset Master\,0 1- unmute";
+			"XF86AudioRaiseVolume" = "exec amixer -q sset Master,0 1+ unmute";
+			"XF86AudioLowerVolume" = "exec amixer -q sset Master,0 1- unmute";
 			"XF86AudioMute" = "exec amixer -q sset Master,0 toggle";
+			"Print" = "exec NOW=$(date +%d-%b-%Y_%H-%M-%S) && maim --format png --select > ~/screenshots/screenshot_$NOW.png && xclip -selection clip -t image/png ~/screenshots/screenshot_$NOW.png";
 		};
 	};
 }
