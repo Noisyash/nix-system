@@ -33,5 +33,6 @@
 		cargo
 		maim
 		xclip
+		 mysql-workbench
 	];
 }
